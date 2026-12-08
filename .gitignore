@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+backend/storage/
+backend/.env
+*.egg-info/
+.pytest_cache/
+.DS_Store
+node_modules/
+*.log
+neo4j_data/

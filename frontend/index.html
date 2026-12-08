@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GraphRAG Chatbot</title>
+  <meta name="theme-color" content="#FF9F43" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="mark">G</span>
+        <div>
+          <strong>GraphRAG</strong>
+          <small>Knowledge Chatbot</small>
+        </div>
+      </div>
+
+      <div class="status" id="statusBox">
+        <div class="dot" id="statusDot"></div>
+        <span id="statusText">Checking…</span>
+      </div>
+
+      <section class="panel">
+        <h3>Documents</h3>
+        <label class="upload" id="uploadZone">
+          <input type="file" id="fileInput" accept=".txt,.md,.pdf,.docx,.csv" hidden />
+          <span>Drop file or click to upload</span>
+          <small>TXT, MD, PDF*, DOCX*</small>
+        </label>
+        <ul class="doc-list" id="docList"></ul>
+      </section>
+
+      <section class="panel">
+        <h3>Graph snapshot</h3>
+        <div id="graphMini" class="graph-mini">No data yet</div>
+        <button class="btn ghost" id="refreshGraph" type="button">Refresh graph</button>
+      </section>
+    </aside>
+
+    <main class="main">
+      <header class="top">
+        <h1>Chat</h1>
+        <p class="muted">Ask questions grounded in your uploaded documents.</p>
+      </header>
+
+      <div class="chat" id="chat"></div>
+
+      <form class="composer" id="composer">
+        <textarea id="input" rows="2" placeholder="Ask about your documents…" required></textarea>
+        <button class="btn primary" type="submit" id="sendBtn">Send</button>
+      </form>
+
+      <section class="citations" id="citations" hidden>
+        <h3>Sources</h3>
+        <div id="citeBody"></div>
+      </section>
+    </main>
+  </div>
+  <script src="js/app.js"></script>
+</body>
+</html>

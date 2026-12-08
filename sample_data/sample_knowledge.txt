@@ -1,0 +1,46 @@
+GraphRAG Knowledge Base — Sample Document
+=========================================
+
+What is GraphRAG?
+-----------------
+GraphRAG combines knowledge graphs with retrieval-augmented generation (RAG).
+Instead of only searching vector embeddings of text chunks, GraphRAG also
+traverses relationships between entities extracted from documents.
+
+Core components
+---------------
+1. Document ingestion — PDF, DOCX and plain text are parsed and chunked.
+2. Entity extraction — An LLM identifies people, organisations, technologies
+   and other concepts, then links them with typed relationships.
+3. Graph store — Neo4j (or an equivalent property graph) holds Document,
+   Chunk, Entity and relationship nodes.
+4. Hybrid retrieval — Vector similarity finds relevant chunks; graph expansion
+   adds neighbouring entities and supporting facts.
+5. Grounded answering — The LLM answers only from retrieved evidence and
+   returns citations.
+
+Recommended local stack
+-----------------------
+- Ollama for chat and embeddings (llama3.2, nomic-embed-text, etc.)
+- Neo4j Community for the graph
+- FastAPI for the HTTP API
+- A simple HTML/JS frontend for chat and graph visualisation
+
+Why hybrid retrieval helps
+--------------------------
+Pure vector search is strong on semantic similarity but can miss multi-hop
+facts (“Who works with the team that built X?”). A graph makes those paths
+explicit. Combining both usually improves answer quality and explainability.
+
+Security notes
+--------------
+Never send private documents to a public LLM endpoint unless policy allows it.
+Keep Neo4j credentials out of source control. Validate uploaded files and
+limit size. Prefer allow-lists for Cypher labels and relationship types
+generated from model output.
+
+This sample file is intentionally short so you can upload it quickly and
+ask questions such as:
+- What is GraphRAG?
+- Which databases are recommended?
+- How does hybrid retrieval work?
